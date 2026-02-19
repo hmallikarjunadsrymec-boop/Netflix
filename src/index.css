@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap');
+
+:root {
+  /* Color Palette */
+  --netflix-red: #E50914;
+  --netflix-black: #141414;
+  --netflix-dark-grey: #181818;
+  --netflix-light-grey: #2f2f2f;
+  --netflix-white: #ffffff;
+  --netflix-glass: rgba(0, 0, 0, 0.7);
+  --netflix-red-hover: #f40612;
+  
+  /* Spacing */
+  --container-padding: 4%;
+  --row-gap: 3rem;
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-slow: 0.5s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--netflix-black);
+  color: var(--netflix-white);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--netflix-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--netflix-light-grey);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--netflix-red);
+}
+
+/* Utility Classes */
+.container {
+  padding: 0 var(--container-padding);
+}
+
+.btn-netflix {
+  background-color: var(--netflix-red);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn-netflix:hover {
+  background-color: var(--netflix-red-hover);
+}
+
+.btn-netflix:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.glass-nav {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: background-color var(--transition-fast);
+}
+
+.glass-nav.scrolled {
+  background-color: var(--netflix-black);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  width: 100%;
+  padding: 1rem;
+  background-color: #333;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+  outline: none;
+  background-color: #454545;
+}
+
+.error-text {
+  color: #e87c03;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
